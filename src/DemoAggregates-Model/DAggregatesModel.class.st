@@ -53,6 +53,40 @@ DAggregatesModel >> buildSmallForests [
 		agg initNeighbourhood ]
 ]
 
+{ #category : 'charts' }
+DAggregatesModel >> chartGroveSizes [
+	"How large is a grove on average, and how large are all the surrounds of the groves?"
+
+	<chart>
+	^ CMChart new
+		  title: 'Size of the groves';
+		  yTitle: 'Number of cells';
+		  add: (CMLineSeries new x: #currentTimeStep y: #grovesAverageSize;
+				   label: 'Average size of the groves';
+				   color: (Color fromHexString: 'FF9900');
+				   yourself);
+		  add: (CMLineSeries new x: #currentTimeStep y: #totalSurrounds;
+				   label: 'Size of the groves'' surrounds';
+				   color: (Color fromHexString: '3498DB');
+				   yourself);
+		  yourself
+]
+
+{ #category : 'charts' }
+DAggregatesModel >> chartGroves [
+	"How many groves are there?"
+
+	<chart>
+	^ CMChart new
+		  title: 'Groves';
+		  yTitle: 'Number of groves';
+		  add: (CMLineSeries new x: #currentTimeStep y: #nbOfGroves;
+				   label: 'Number of groves';
+				   color: (Color fromHexString: '00B44C');
+				   yourself);
+		  yourself
+]
+
 { #category : 'accessing' }
 DAggregatesModel >> groves [
 
@@ -62,7 +96,7 @@ DAggregatesModel >> groves [
 { #category : 'probes' }
 DAggregatesModel >> grovesAverageSize [
 
-	<probeNamed: 'Average size of the groves' color: 'FF9900'>
+	<probe>
 	^ (self groves collect: [ :each | each size ]) average
 ]
 
@@ -109,7 +143,7 @@ DAggregatesModel >> initSquareForests [
 { #category : 'probes' }
 DAggregatesModel >> nbOfGroves [
 
-	<probeNamed: 'Number of groves' color: '00b44c'>
+	<probe>
 	^ self groves size
 ]
 
@@ -153,6 +187,6 @@ DAggregatesModel >> stepRebuild [
 { #category : 'probes' }
 DAggregatesModel >> totalSurrounds [
 
-	<probeNamed: 'Size of the groves'' surrounds' color: '3498DB'>
+	<probe>
 	^ (self groves collect: [ :each | each surroundSize ]) sum
 ]
