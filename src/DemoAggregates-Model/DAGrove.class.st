@@ -49,7 +49,6 @@ DAGrove >> expand [
 DAGrove >> mergeWithNeighbours [
 	"This grove merges with the other groves connected to it (they die)"
 
-	self isDead ifTrue: [ ^ nil ].
 	self neighbourhood do: [ :ag |
 		ag isDead ifFalse: [ self mergeWith: ag ] ]
 ]
