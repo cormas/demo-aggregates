@@ -163,8 +163,8 @@ DAggregatesModel >> stepMerge [
 	Finally the scheduler checks for new groves that have been born not in contact to the previous ones "
 
 	<control>
-	self askInOrder: DAPlot toDo: [ :c | c changeState ].
-	self askInOrder: self groves toDo: [ :a | a expand ].
+	self askAll: DAPlot toDo: [ :c | c changeState ].
+	self askAll: self groves toDo: [ :a | a expand ].
 	
 	self buildSmallForests.
 	
@@ -181,8 +181,8 @@ DAggregatesModel >> stepRebuild [
 	Finally, the aggregates are rebuilt"
 
 	<control>
-	self askInOrder: DAPlot toDo: [ :c | c changeState ].
-	self askInOrder: self groves toDo: [ :a | a expand ].
+	self askAll: DAPlot toDo: [ :c | c changeState ].
+	self askAll: self groves toDo: [ :a | a expand ].
 	self buildForests
 ]
 
